@@ -1,0 +1,11 @@
+node_modules/
+.auth/
+reports/
+test-results/
+playwright/.cache/
+.env
+.env.*
+!.env.example
+*.log
+playwright-report/
+test-results-risk/

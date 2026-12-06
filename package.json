@@ -1,0 +1,42 @@
+{
+  "name": "stakflo-automation-tests",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Playwright + TypeScript E2E suite for Stakflo (admin, policy, vendor and auditor portals). Black-box: talks to the apps over HTTP only.",
+  "scripts": {
+    "test": "playwright test",
+    "test:qa": "cross-env TEST_ENV=qa playwright test",
+    "test:staging": "cross-env TEST_ENV=staging playwright test",
+    "test:smoke": "playwright test --grep @smoke",
+    "test:tprm": "playwright test tests/tprm",
+    "test:tprm:quiet": "cross-env TPRM_ALLOW_EMAILS=false playwright test tests/tprm",
+    "test:tprm:ai": "playwright test tests/tprm --grep @ai",
+    "test:login": "playwright test tests/auth/admin-login.spec.ts --project=chrome",
+    "test:p0": "playwright test --grep @p0",
+    "test:rbac": "playwright test --project=api --project=chrome --grep @rbac",
+    "test:api": "playwright test --project=api",
+    "test:auth:portals": "playwright test tests/auth/portal-auth.spec.ts --project=chrome --headed --workers=1 --retries=0",
+    "test:auth:policy": "cross-env MANUAL_OTP=true playwright test tests/auth/portal-auth.spec.ts --project=chrome --headed --workers=1 --retries=0 --grep employee",
+    "test:auth": "playwright test tests/auth --workers=1 --grep-invert @slow",
+    "test:auth:smoke": "playwright test tests/auth --workers=1 --grep @smoke",
+    "test:auth:full": "playwright test tests/auth --workers=1",
+    "report": "playwright show-report reports/html",
+    "typecheck": "tsc --noEmit",
+    "check": "tsc --noEmit && playwright test --project=framework --reporter=list",
+    "roles": "playwright test --project=framework --grep @roles --reporter=list",
+    "clean:auth": "node -e \"require('fs').rmSync('.auth',{recursive:true,force:true})\""
+  },
+  "devDependencies": {
+    "@playwright/test": "1.65.1",
+    "@types/mailparser": "^3.9.0",
+    "@types/node": "^24.0.0",
+    "cross-env": "^7.0.3",
+    "dotenv": "^16.4.5",
+    "imapflow": "^2.12.2",
+    "mailparser": "^3.15.2",
+    "typescript": "^5.6.3"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

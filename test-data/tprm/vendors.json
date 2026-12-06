@@ -1,0 +1,74 @@
+{
+  "$comment": "TPRM test data. Dates are day offsets from today (resolved at run time). Category/sub-category/country are matched by name against the target environment. Passwords never live here: see USER_VENDOR_* in .env.<env>.",
+
+  "anchorVendor": {
+    "$comment": "Long-lived vendor reused by every run. Created once (TPRM-000); the invite is accepted manually from the mailbox, after which the vendor-portal specs run with USER_VENDOR_EMAIL / USER_VENDOR_PASSWORD. Never deleted by tests.",
+    "business_name": "E2E Anchor Vendor - Muthumanickam",
+    "poc_name": "Muthumanickam",
+    "email": "muthumanick2404@gmail.com",
+    "website_url": "https://example.com",
+    "category": "IT & Technology",
+    "subCategory": null,
+    "country": "India",
+    "country_by": "India",
+    "phone": "9876543210",
+    "address": "E2E test vendor - do not delete",
+    "data_exposure": "medium",
+    "contract": { "startInDays": 0, "endInDays": 730, "dueInDays": 30 }
+  },
+
+  "disposableVendor": {
+    "$comment": "Template for vendors created and removed inside a single test. business_name/email are made unique per test; emails use the domain below so invites never reach a real inbox.",
+    "emailDomain": "example.com",
+    "poc_name": "E2E Contact",
+    "website_url": "https://example.com",
+    "category": "IT & Technology",
+    "subCategory": null,
+    "country": "India",
+    "country_by": "India",
+    "phone": "9876543210",
+    "address": "Created by automation; removed at test end",
+    "data_exposure": "low",
+    "contract": { "startInDays": 0, "endInDays": 365, "dueInDays": 14 }
+  },
+
+  "invalidCreate": [
+    { "case": "missing business_name", "omit": ["business_name"], "field": "business_name" },
+    { "case": "missing poc_name", "omit": ["poc_name"], "field": "poc_name" },
+    { "case": "poc_name shorter than 3", "set": { "poc_name": "Ab" }, "field": "poc_name", "message": "Representative Name (POC) must be at least 3 characters." },
+    { "case": "missing email", "omit": ["email"], "field": "email", "message": "Please enter your email" },
+    { "case": "email without @", "set": { "email": "not-an-email" }, "field": "email", "message": "Invalid email format" },
+    { "case": "missing category", "omit": ["category_id"], "field": "category_id" },
+    { "case": "missing sub-category", "omit": ["sub_category_id"], "field": "sub_category_id" },
+    { "case": "missing data exposure", "omit": ["data_exposure"], "field": "data_exposure" },
+    { "case": "phone shorter than 7", "set": { "phone": "123456" }, "field": "phone" },
+    { "case": "phone longer than 15", "set": { "phone": "1234567890123456" }, "field": "phone" },
+    { "case": "contract start in the past", "dates": { "startInDays": -1, "endInDays": 30, "dueInDays": 10 }, "field": "contract_start_date" },
+    { "case": "contract end before start", "dates": { "startInDays": 10, "endInDays": 5, "dueInDays": 10 }, "field": "contract_end_date" },
+    { "case": "due date after contract end", "dates": { "startInDays": 0, "endInDays": 10, "dueInDays": 11 }, "field": "assessment_due_date" },
+    { "case": "due date before contract start", "dates": { "startInDays": 5, "endInDays": 30, "dueInDays": 2 }, "field": "assessment_due_date" },
+    { "case": "due date in the past", "dates": { "startInDays": 0, "endInDays": 30, "dueInDays": -1 }, "field": "assessment_due_date" },
+    { "case": "business_name over 255 chars", "set": { "business_name": "{{repeat:A:256}}" }, "field": "business_name" }
+  ],
+
+  "edgeCreate": [
+    { "case": "business_name exactly 255 chars", "set": { "business_name": "{{unique}}-{{fillTo:B:255}}" } },
+    { "case": "unicode business and contact name", "set": { "business_name": "{{unique}} Ünïcødé 株式会社", "poc_name": "José Ñúñez" } },
+    { "case": "special characters in name", "set": { "business_name": "{{unique}} O'Brien & Sons, Ltd." } },
+    { "case": "phone exactly 7 digits", "set": { "phone": "1234567" } },
+    { "case": "phone exactly 15 digits", "set": { "phone": "123456789012345" } },
+    { "case": "start, end and due on the same day (today)", "dates": { "startInDays": 0, "endInDays": 0, "dueInDays": 0 } },
+    { "case": "optional fields omitted", "omit": ["phone", "address", "website_url", "country", "country_by"] },
+    { "case": "email with plus-addressing and uppercase", "set": { "email": "E2E+{{uniqueLower}}@Example.com" } }
+  ],
+
+  "suspectCreate": [
+    { "$comment": "Store rules are looser than update rules / the UI. Expected 422; currently accepted (flagged for dev review).",
+      "case": "data_exposure outside high/medium/low", "set": { "data_exposure": "banana" }, "field": "data_exposure" },
+    { "case": "category_id that does not exist", "set": { "category_id": "00000000-0000-4000-8000-000000000000" }, "field": "category_id" },
+    { "case": "phone with letters", "set": { "phone": "abcdefgh" }, "field": "phone" },
+    { "case": "email containing a space", "set": { "email": "e2e {{uniqueLower}}@example.com" }, "field": "email" }
+  ],
+
+  "rejectionReason": "E2E: please provide more detail for this answer."
+}

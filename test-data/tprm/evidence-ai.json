@@ -1,0 +1,32 @@
+{
+  "$comment": "Evidence for the AI validation specs (TPRM-AI-*). Each entry targets a question of the anchor assessment (matched by the start of the question text) with the vendor's answer, and texts that the AI should accept (supports) or reject (everything else). The prompt rules are in stakflo-cortex/app/prompts/vendor_evidence_validation.yml: paraphrase is fine, contradiction / irrelevance / mere plans are not.",
+  "questions": [
+    {
+      "match": "Are user accounts reviewed periodically",
+      "answer": "Yes",
+      "evidence": {
+        "supports": "Access Review Procedure ACC-04. All user accounts across production systems are reviewed every quarter by the IT Security team. The last quarterly user access review was completed in October. Inactive or unauthorised accounts found during the review are disabled within 5 working days, and the review is signed off by the CISO.",
+        "paraphrase": "Our IT Security group re-certifies who has access to each production system once every three months, removes accounts that are no longer needed and records the CISO's approval of each cycle.",
+        "contradicts": "Access Control Notes. User accounts are never reviewed after they are created. No periodic or quarterly access review is performed, and old accounts stay active indefinitely.",
+        "irrelevant": "Office Cafeteria Menu. Monday: vegetable soup and rice. Tuesday: pasta with tomato sauce. Wednesday: grilled chicken salad. Coffee and tea are available all day.",
+        "planned": "Roadmap. We intend to introduce quarterly user access reviews sometime next year. No review process exists today."
+      }
+    },
+    {
+      "match": "Do employees sign an Acceptable Use Policy",
+      "answer": "Yes",
+      "evidence": {
+        "supports": "Acceptable Use Policy Acknowledgement Procedure HR-07. Every employee must read and sign the Acceptable Use Policy on their first day of employment and again each year. HR retains a signed copy in the personnel file. Access to company systems is not granted until the signed AUP is on file.",
+        "paraphrase": "New joiners and existing staff formally accept our rules for using company IT systems, in writing, at hire and annually; HR keeps the signed acknowledgements.",
+        "contradicts": "HR Onboarding Notes. The company does not have an Acceptable Use Policy and employees are not asked to sign any usage agreement.",
+        "irrelevant": "Quarterly Sales Report. Revenue grew 12% quarter over quarter, driven by the EMEA region. Headcount in sales increased by 4.",
+        "planned": "Roadmap. We plan to draft an Acceptable Use Policy and ask employees to sign it in the future."
+      }
+    }
+  ],
+  "unreadable": {
+    "blank": "   \n\n   ",
+    "gibberish": "qwxz vbnm lkjh gfds poiu ytre wqaz xsed cdrf vtgb yhnu jmik olp qwxz vbnm lkjh gfds"
+  },
+  "verdictTimeoutSeconds": 180
+}
